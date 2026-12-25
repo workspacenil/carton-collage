@@ -6,7 +6,8 @@
 {
   "id": "apolo13",
   "titulo": "Apolo 13: 4 días para volver a casa",
-  "fps": 30, "ancho": 1080, "alto": 1920,
+  "composicion": "BocetoApolo13H",
+  "fps": 30, "ancho": 1920, "alto": 1080,
   "voz": "Dani", "idioma": "es",
   "pre_roll": 0.45, "gap": 0.60, "cola": 1.10,
   "escenas": [
@@ -28,6 +29,9 @@
 ```
 
 Campos:
+- `composicion`: composición de Remotion que usa `render.ps1` por defecto. Para este tema,
+  `BocetoApolo13H` (horizontal 1920×1080, el formato principal); `BocetoApolo13V` es la
+  variante vertical 1080×1920. `ancho`/`alto` definen la orientación (ancho > alto = horizontal).
 - `narracion`: lo que lee Dani. Escribir números y símbolos como se pronuncian.
 - `palabra`: la palabra clave en MAYÚSCULAS tal como se ve en pantalla.
 - `palabra_buscar`: variantes que puede transcribir whisper (minúsculas, sin tildes).
@@ -42,7 +46,7 @@ Campos:
 Los campos `inicio`, `fin`, `vozInicio`, `duracionVoz`, `palabraInicio`, `palabraFin` **no se
 escriben a mano**: los rellena `scripts/build_timing.py` en `remotion/src/data/<id>.json`.
 
-## 2. Reglas de escritura para vídeo vertical
+## 2. Reglas de escritura (horizontal 16:9; sirven igual para la variante vertical)
 
 1. **Una escena = una idea = una palabra clave.** 4–6 escenas, 28–40 s en total.
 2. **Duración de voz por escena**: 5–9 s (unas 15–22 palabras). Si se pasa, dividir.
@@ -53,8 +57,12 @@ escriben a mano**: los rellena `scripts/build_timing.py` en `remotion/src/data/<
    - Medida real de Archivo Narrow 700 a 100 px: ~0,055–0,062 em por carácter.
      A 74 px caben ~11–12 em → ~1,0 em/carácter en una línea de 800 px → 21–22 caracteres.
      Si una línea no cabe, bajar `fontSize` o partirla.
-   - `{PALABRA}` protagonista: ancho ≈ 0,75 × nº de letras × tamaño. El componente baja el
-     tamaño automáticamente para caber en 848 px (máx. 190–200 px).
+   - En horizontal la tarjeta mide 770–880 px de ancho (padding 40–52 px): el cuerpo va a
+     60–74 px y el héroe a 134–150 px; en el boceto, `EXPLOTA` (134 px), `OXÍGENO` (146 px),
+     `LUNA` (150 px) y `CASA` en línea (74 px + 1,08 × 78 px). Revisar siempre el still.
+   - `{PALABRA}` protagonista: ancho ≈ 0,745 × nº de letras × tamaño. `Lineas` baja el tamaño
+     automáticamente si no cabe en `maxHeroWidth` (por defecto 848 px, pensado para vertical;
+     en las escenas H se pasa el ancho interior de cada tarjeta: 700 / 750 / 770 px).
 5. **Datos verificables**: fechas, cifras y nombres reales; nada inventado. Si algo es una
    hipótesis, decirlo. En el boceto: 13 y 17 de abril de 1970, 330.000 km, tripulación
    Lovell / Swigert / Haise, 4 días.

@@ -4,7 +4,7 @@ import {SOMBRAS, TEXTURAS, TONOS, type Tono} from '../lib/paleta';
 import {poligonoCirculo, poligonoRecorte} from '../lib/random';
 
 export type PapelProps = {
-  /** posicion final en px dentro del frame 1080x1920 */
+  /** posicion final en px dentro del frame (1920x1080 en horizontal, 1080x1920 en vertical) */
   x: number;
   y: number;
   w: number;

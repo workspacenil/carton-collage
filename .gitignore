@@ -10,8 +10,10 @@ __pycache__/
 .venv/
 venv/
 
-# Render maestros pesados (los mp4 de bocetos/ si se commitean; out*/ no)
+# Render maestros pesados (los mp4 recomprimidos de bocetos/ si se commitean; master/out no)
 bocetos/out*/
+bocetos/*_master.mp4
+bocetos/*_borrador.mp4
 *.part
 
 # Sistema

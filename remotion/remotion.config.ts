@@ -1,6 +1,7 @@
 import {Config} from '@remotion/cli/config';
 
-// Salida pensada para vertical 1080x1920 (Shorts / Reels / TikTok).
+// Salida pensada para horizontal 1920x1080 (formato principal); la composicion vertical
+// 1080x1920 (Shorts / Reels / TikTok) usa la misma configuracion.
 Config.setVideoImageFormat('jpeg');
 Config.setJpegQuality(95);
 Config.setOverwriteOutput(true);

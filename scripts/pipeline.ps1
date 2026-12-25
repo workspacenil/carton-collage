@@ -9,16 +9,19 @@
     3. render.ps1               -> bocetos\<id>.mp4 (o solo stills con -SoloStill)
 
   Los pasos 1-2 usan el Python de venv-motion de edit-labs-ai (tiene faster-whisper y numpy).
+  La composicion por defecto es la del guion (campo "composicion"; BocetoApolo13H =
+  horizontal 1920x1080, BocetoApolo13V = variante vertical 1080x1920).
 
 .EJEMPLOS
   .\scripts\pipeline.ps1
   .\scripts\pipeline.ps1 -Guion plantillas\guion-apolo13.json -SkipTts
   .\scripts\pipeline.ps1 -SoloStill 195
+  .\scripts\pipeline.ps1 -Composicion BocetoApolo13V -Out bocetos\apolo13_vertical.mp4
 #>
 param(
   [string]$Guion = "plantillas\guion-apolo13.json",
   [string]$Python = "$env:USERPROFILE\.local\share\edit-labs-ai\venv-motion\Scripts\python.exe",
-  [string]$Composicion = "BocetoApolo13",
+  [string]$Composicion = "",
   [string]$Out = "",
   [switch]$SkipTts,
   [switch]$SkipRender,
@@ -36,6 +39,7 @@ Set-Location $root
 if (-not (Test-Path $Python)) { throw "No existe el Python $Python" }
 $g = Get-Content $Guion -Raw -Encoding UTF8 | ConvertFrom-Json
 $id = $g.id
+if (-not $Composicion) { $Composicion = if ($g.composicion) { $g.composicion } else { "BocetoApolo13H" } }
 
 Write-Host "== 1/3 voz Dani ($id)" -ForegroundColor Cyan
 if ($SkipTts) {

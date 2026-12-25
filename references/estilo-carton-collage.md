@@ -1,6 +1,7 @@
 # Manual de estilo: cartón documental / collage B/N recortado con tijeras
 
-Estilo visual para vídeo vertical (1080×1920, 30 fps) con voz en off. La idea de fondo:
+Estilo visual para documental en **horizontal (1920×1080, 30 fps)**, con voz en off; existe la
+misma composición como variante vertical (1080×1920, Shorts/Reels/TikTok). La idea de fondo:
 un **expediente de cartón viejo** sobre el que alguien ha ido pegando recortes de periódico,
 fotos de archivo, etiquetas de máquina de escribir, cinta adhesiva y notas escritas a mano.
 Todo en **blanco y negro**, con texturas y sombras reales, como si se fotografiara una mesa
@@ -40,8 +41,13 @@ Solo escala de grises. Paleta en `remotion/src/lib/paleta.ts`:
 | Etiquetas / créditos | IBM Plex Mono Medium | 22–34 px, mayúsculas, `letter-spacing: 0.12em` |
 | Anotaciones manuscritas | Permanent Marker | 72 px |
 
-Reglas de composición:
-- Márgenes de seguridad: 56–64 px a los lados. Ningún texto baja de `y ≈ 1700` ni sube de `y ≈ 120`.
+Reglas de composición (horizontal 1920×1080; entre paréntesis, la variante vertical):
+- **Dos columnas en horizontal**: tarjeta de texto a la izquierda (x 84–88, ancho 800–880, cuerpo
+  60–74 px, héroe 134–150 px) y pieza visual a la derecha (x 1000–1240, ancho 600–960); en
+  `cierre` se invierte (foto a la izquierda x 84, tarjeta a la derecha x 1064, ancho 770).
+  En vertical (1080×1920) las piezas se apilan en una columna.
+- Márgenes de seguridad: 56–64 px a los lados. Ningún texto baja de `y ≈ 1700` (V) / `y ≈ 1000`
+  (H) ni sube de `y ≈ 120` (V) / `y ≈ 64` (H). Con el zoom final (×1,07) nada debe tocar el borde.
 - Todo papel lleva una rotación leve distinta (±1–3,5°); los sellos y notas a mano, más (±5–10°).
 - Cada elemento entra desde fuera de cuadro con **golpe seco** (easing cartón): la foto desde la
   derecha, la etiqueta desde la izquierda, la tarjeta desde abajo, las letras en cascada desde arriba.

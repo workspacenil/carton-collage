@@ -1,7 +1,16 @@
 # Animación en Remotion: 14 fps para el papel, 30 fps para la cámara
 
-Plantilla en `remotion/` (Remotion 4, React 19, TypeScript). Composición `BocetoApolo13`
-(1080×1920, 30 fps, duración calculada por `build_timing.py`).
+Plantilla en `remotion/` (Remotion 4, React 19, TypeScript). `Root.tsx` registra dos
+composiciones por tema con el mismo audio y los mismos tiempos (30 fps, duración calculada
+por `build_timing.py`):
+
+| Composición | Tamaño | Escenas | Uso |
+| --- | --- | --- | --- |
+| `BocetoApolo13H` | 1920×1080 | `escenas/h/Escena*H.tsx` | **formato principal, horizontal 16:9** (el que usa `render.ps1` por defecto vía campo `composicion` del guion) |
+| `BocetoApolo13V` | 1080×1920 | `escenas/Escena*.tsx` | variante vertical 9:16 para Shorts / Reels / TikTok |
+
+`Documental.tsx` elige las escenas H o V según la orientación del frame (`width > height`).
+Fondo (`FondoCarton`) y grano (`Grano`) se adaptan solos al tamaño del frame.
 
 ## 1. Los dos relojes
 
@@ -78,27 +87,39 @@ salta en `e.palabraInicio` (tiempo global real de la voz).
 | `AnotacionMano` | `texto,x,y,size,rot,color` | texto manuscrito (Permanent Marker) |
 | `FondoCarton`, `Grano` | — | fondo y grano de film |
 
-Coordenadas: píxeles absolutos del frame 1080×1920 desde la esquina superior izquierda.
+Coordenadas: píxeles absolutos del frame desde la esquina superior izquierda
+(1920×1080 en horizontal, 1080×1920 en vertical).
 Los componentes se colocan en `position: absolute` dentro de un `<Grupo>` que aplica la
 transformación de salida (`salidaFoto`: vuela a la izquierda; `salidaTexto`: cae hacia abajo).
+En horizontal las salidas están en `escenas/h/comunH.ts` (recorridos más largos: −1000 px en
+fotos y +640 px en textos).
 
 ## 6. Escenas (`remotion/src/escenas/`)
 
-Registradas en `Documental.tsx` por el campo `variante` del guion:
+Registradas en `Documental.tsx` por el campo `variante` del guion. Cada variante tiene su
+escena vertical (`src/escenas/Escena*.tsx`) y su escena horizontal (`src/escenas/h/Escena*H.tsx`):
 
-| Variante | Escena | Composición |
+| Variante | Escena (V / H) | Composición |
 | --- | --- | --- |
-| `portada` | `EscenaPortada` | etiqueta fecha + título con letras recortadas + respaldo de cartón con recorte de tripulación + cinta/pie + tarjeta |
-| `modulo` | `EscenaModulo` | plancha de cartón gris con recorte del módulo + etiqueta técnica + anotación "el daño" con flecha + sello + tarjeta |
-| `luna` | `EscenaLuna` | disco de papel redondo + Luna recortada + trazo de honda + foto halftone de control de misión con cintas + tarjeta |
-| `cierre` | `EscenaCierre` | foto halftone del amerizaje con cintas + tarjeta con palabra clave en línea + sello + créditos |
+| `portada` | `EscenaPortada` / `EscenaPortadaH` | etiqueta fecha + título con letras recortadas + respaldo de cartón con recorte de tripulación + cinta/pie + tarjeta |
+| `modulo` | `EscenaModulo` / `EscenaModuloH` | plancha de cartón gris con recorte del módulo + etiqueta técnica + anotación "el daño" con flecha + sello + tarjeta |
+| `luna` | `EscenaLuna` / `EscenaLunaH` | disco de papel redondo + Luna recortada + trazo de honda + foto halftone de control de misión con cintas + tarjeta |
+| `cierre` | `EscenaCierre` / `EscenaCierreH` | foto halftone del amerizaje con cintas + tarjeta con palabra clave en línea + sello + créditos |
+
+**Horizontal (1920×1080, el formato principal):** dos columnas. En `portada`, `modulo` y `luna`
+la tarjeta de texto va a la izquierda (x≈84–88, w≈800–880) y la pieza visual a la derecha
+(x≈1000–1240); en `cierre` se invierte: foto a la izquierda (x=84, w=960) y tarjeta a la derecha
+(x=1064, w=770). Las escenas H parten de las V con las mismas constantes de `RITMO` y los mismos
+`seed`, cambiando solo posiciones, tamaños y las salidas (`comunH.ts`).
+
+**Vertical (1080×1920):** las piezas se apilan en una columna (pieza arriba, tarjeta abajo).
 
 Cada escena lee sus textos de `e` (el JSON de timing): `kicker`, `titulo`, `lineas`, `etiqueta`,
 `anotacion`, `sello`, `caption`, `foto`, `foto_apoyo`.
 
-Para crear una **variante nueva**: copiar una escena, cambiar composición y textos, registrarla en
-`VARIANTES` y usar `"variante": "nueva"` en el guion. Si solo cambian textos/fotos, no hace
-falta tocar código.
+Para crear una **variante nueva**: copiar una escena V y su H, cambiar composición y textos,
+registrarlas en `VARIANTES` y `VARIANTES_H` y usar `"variante": "nueva"` en el guion. Si solo
+cambian textos/fotos, no hace falta tocar código.
 
 ## 7. Audio
 
@@ -116,8 +137,9 @@ $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';'
 Set-Location .claude\skills\carton-collage\remotion
 npm install                    # una vez
 npx tsc --noEmit               # typecheck
-npx remotion still src/index.ts BocetoApolo13 out.png --frame=195
-npx remotion render src/index.ts BocetoApolo13 ..\bocetos\apolo13.mp4 --codec=h264 --crf=17 --concurrency=6
+npx remotion still src/index.ts BocetoApolo13H out.png --frame=195            # horizontal
+npx remotion render src/index.ts BocetoApolo13H ..\bocetos\apolo13.mp4 --codec=h264 --crf=17 --concurrency=6
+npx remotion render src/index.ts BocetoApolo13V ..\bocetos\apolo13_vertical.mp4 --codec=h264 --crf=17
 ```
 
 O desde la raíz de la skill: `scripts\render.ps1` y `scripts\pipeline.ps1` (ver `SKILL.md`).

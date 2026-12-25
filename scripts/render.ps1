@@ -3,18 +3,21 @@
   Renderiza un video (o un still) de carton-collage con Remotion.
 
 .DESCRIPTION
-  Lee el guion (plantillas\guion-<tema>.json) para sacar el id. Por defecto el mp4
-  sale en bocetos\<id>.mp4 y los stills en bocetos\stills\<id>_f<frame>.png.
+  Lee el guion (plantillas\guion-<tema>.json) para sacar el id y la composicion
+  por defecto (campo "composicion", p. ej. BocetoApolo13H horizontal; usa
+  BocetoApolo13V para la variante vertical). Por defecto el mp4 sale en
+  bocetos\<id>.mp4 y los stills en bocetos\stills\<id>_f<frame>.png.
 
 .EJEMPLOS
   .\scripts\render.ps1
   .\scripts\render.ps1 -Guion plantillas\guion-apolo13.json -Out bocetos\apolo13.mp4
+  .\scripts\render.ps1 -Composicion BocetoApolo13V -Out bocetos\apolo13_vertical.mp4
   .\scripts\render.ps1 -Still 195 -Out bocetos\stills\s1.png
   .\scripts\render.ps1 -Escala 0.5 -Out bocetos\apolo13_borrador.mp4
 #>
 param(
   [string]$Guion = "plantillas\guion-apolo13.json",
-  [string]$Composicion = "BocetoApolo13",
+  [string]$Composicion = "",
   [string]$Out = "",
   [int]$Still = -1,
   [double]$Escala = 1.0,
@@ -31,6 +34,7 @@ Set-Location $root
 if (-not (Test-Path $Guion)) { throw "No existe el guion $Guion" }
 $g = Get-Content $Guion -Raw -Encoding UTF8 | ConvertFrom-Json
 $id = $g.id
+if (-not $Composicion) { $Composicion = if ($g.composicion) { $g.composicion } else { "BocetoApolo13H" } }
 if (-not $Out) {
   if ($Still -ge 0) { $Out = "bocetos\stills\${id}_f$Still.png" } else { $Out = "bocetos\$id.mp4" }
 }

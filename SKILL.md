@@ -1,23 +1,26 @@
 ---
 name: carton-collage
 description: >-
-  Crea vídeos verticales (Shorts/Reels/TikTok 1080x1920) con estilo de cartón documental:
-  collage en blanco y negro de recortes con tijeras, fotos reales de archivo (NASA, archive.org),
-  papeles animados a 14 fps stop-motion con easing cubic-bezier(0.82, 0, 0.3, 1), cámara fluida,
-  voz local "Dani" (VoiceStudio) y una palabra clave por escena siempre subrayada y resaltada
-  justo cuando se pronuncia. Úsala cuando el usuario pida un short documental con estética de
-  collage, cartón, papel recortado, archivo B/N o stop-motion, o cuando pida un tema nuevo,
-  guion, boceto o render con este estilo.
+  Crea vídeos documentales en horizontal (16:9, 1920x1080) con variante vertical (Shorts/Reels/TikTok
+  1080x1920) y estilo de cartón documental: collage en blanco y negro de recortes con tijeras,
+  fotos reales de archivo (NASA, archive.org), papeles animados a 14 fps stop-motion con easing
+  cubic-bezier(0.82, 0, 0.3, 1), cámara fluida, voz local "Dani" (VoiceStudio) y una palabra clave
+  por escena siempre subrayada y resaltada justo cuando se pronuncia. Úsala cuando el usuario pida
+  un documental o short con estética de collage, cartón, papel recortado, archivo B/N o stop-motion,
+  o cuando pida un tema nuevo, guion, boceto o render con este estilo.
 ---
 
-# carton-collage · documental vertical de cartón y collage B/N
+# carton-collage · documental de cartón y collage B/N
 
-Skill completa (scripts + plantilla Remotion + boceta renderizado) para producir piezas verticales
-de 28–40 s con aspecto de **expediente de cartón**: recortes de archivo en B/N, cintas, etiquetas
-de máquina de escribir, tinta y stop-motion a 14 fps.
+Skill completa (scripts + plantilla Remotion + boceta renderizado) para producir piezas
+documentales de 28–40 s con aspecto de **expediente de cartón**: recortes de archivo en B/N,
+cintas, etiquetas de máquina de escribir, tinta y stop-motion a 14 fps.
 
 - Repo: <https://github.com/workspacenil/carton-collage>
-- Boceto de referencia: `bocetos/apolo13.mp4` (tema Apolo 13, 29,66 s).
+- Boceto de referencia: `bocetos/apolo13.mp4` (tema Apolo 13, 29,66 s, **horizontal 1920×1080**).
+- **Formato principal: horizontal 16:9 (1920×1080).** La variante vertical 9:16 (1080×1920,
+  Shorts/Reels/TikTok) está disponible con la composición `BocetoApolo13V` y los mismos tiempos y
+  audio. El guion decide la orientación con `ancho`/`alto` (ancho > alto = horizontal).
 
 ## Reglas no negociables del estilo
 
@@ -71,7 +74,8 @@ Todos los comandos desde la carpeta de la skill:
 - 4–6 escenas, cada una con una idea y una palabra clave. Ver reglas y medidas de texto en
   `references/guion-y-temas.md`.
 - Copiar `plantillas/guion-apolo13.json` → `plantillas/guion-<tema>.json` y reescribir: `id`,
-  `titulo`, `narracion` (números escritos como se pronuncian), `palabra`, `palabra_buscar`,
+  `composicion` (p. ej. `Boceto<Tema>H`), `ancho`/`alto` (1920/1080 horizontal), `titulo`,
+  `narracion` (números escritos como se pronuncian), `palabra`, `palabra_buscar`,
   `lineas` (con `{PALABRA}`), textos de apoyo y rutas de fotos.
 
 ### 1. Material de archivo y procesado
@@ -122,22 +126,28 @@ después de que la tarjeta haya aterrizado (≥ `inicio + 1,2 s`) y antes de que
 
 ### 4. Remotion: composición y escenas
 
-- `remotion/src/Root.tsx` registra una composición por tema (`id="Boceto<Tema>"`) que importa
-  `src/data/<id>.json`. Para un tema nuevo: añadir la composición (o parametrizar por props).
-- Variantes de escena disponibles (campo `"variante"`): `portada`, `modulo`, `luna`, `cierre`.
-  Leen los textos de `e` (`kicker`, `titulo`, `lineas`, `etiqueta`, `anotacion`, `sello`,
-  `caption`, `foto`, `foto_apoyo`). Si el tema necesita otra composición, copiar una escena de
-  `src/escenas/`, ajustar posiciones y registrarla en `VARIANTES` de `Documental.tsx`.
+- `remotion/src/Root.tsx` importa `src/data/apolo13.json` y registra dos composiciones con el
+  mismo audio y tiempos: **`BocetoApolo13H`** (horizontal 1920×1080, formato principal) y
+  **`BocetoApolo13V`** (vertical 1080×1920, variante). Para un tema nuevo: añadir su par de
+  composiciones `<Tema>H` / `<Tema>V` con su `src/data/<id>.json` y poner la H en `"composicion"`.
+- `Documental.tsx` elige las escenas según la orientación del frame (`width > height` → H).
+  Variantes de escena disponibles (campo `"variante"`): `portada`, `modulo`, `luna`, `cierre`,
+  cada una con su versión vertical en `src/escenas/Escena*.tsx` y horizontal en
+  `src/escenas/h/Escena*H.tsx`. Leen los textos de `e` (`kicker`, `titulo`, `lineas`, `etiqueta`,
+  `anotacion`, `sello`, `caption`, `foto`, `foto_apoyo`). Si el tema necesita otra composición,
+  copiar una escena V y su H, ajustar posiciones y registrarlas en `VARIANTES` y `VARIANTES_H`
+  de `Documental.tsx`.
 - Si se añade un sello o cinta a una escena, añadir su SFX en `Sonidos` (`Documental.tsx`).
 - Typecheck: `cd remotion; npx tsc --noEmit`.
 
 ### 5. Stills de control y render
 
 ```powershell
-# Desde la raíz de la skill:
+# Desde la raíz de la skill (por defecto usa la composicion del guion: BocetoApolo13H, horizontal):
 .\scripts\render.ps1 -Still 195 -Out bocetos\stills\portada.png      # un fotograma
-.\scripts\render.ps1 -Out bocetos\<id>.mp4 -Concurrency 6             # vídeo completo
+.\scripts\render.ps1 -Out bocetos\<id>.mp4 -Concurrency 6             # vídeo completo (H)
 .\scripts\render.ps1 -Escala 0.5 -Out bocetos\borrador.mp4            # borrador rápido
+.\scripts\render.ps1 -Composicion BocetoApolo13V -Out bocetos\apolo13_vertical.mp4   # variante vertical
 ```
 
 Atajos de frames útiles en el boceto (30 fps): 132 = portada con la palabra subrayada **sin**
@@ -147,17 +157,22 @@ Revisar siempre los stills con la herramienta de lectura de imagen: buscar letra
 que se salen de la tarjeta, solapes feos, la palabra clave sin subrayar o mal alineada, fondos
 demasiado negros. Iterar y volver a renderizar.
 
-El render máster sale con mucho grano (CRF 17 ≈ 34 Mbps). Para el repo/publicación recomprimir:
+El render máster sale con mucho grano (CRF 17 ≈ 34 Mbps, ~127 MB en 30 s). Para el repo se
+recomprime a CRF 26 `-preset slow` (~36 MB) y el máster NO se versiona (ignorado en `.gitignore`):
 
 ```powershell
-ffmpeg -i bocetos\apolo13.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -c:a copy bocetos\apolo13_web.mp4
+# master (p. ej. en una carpeta temporal o bocetos\apolo13_master.mp4) -> bocetos\apolo13.mp4
+ffmpeg -i $env:TEMP\apolo13_master.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -c:a copy bocetos\apolo13.mp4
 ```
 
-Y generar la hoja de contactos:
+Y generar la hoja de contactos (12 fotogramas elegidos a mano para que no caigan en
+transiciones; rejilla 4×3 para horizontal):
 
 ```powershell
-ffmpeg -i bocetos\apolo13.mp4 -vf "fps=1/2.47,scale=360:-1,tile=6x2:padding=6:margin=6:color=0x0d0d0c" -frames:v 1 -q:v 3 bocetos\contacto.jpg
+ffmpeg -i bocetos\apolo13.mp4 -vf "select='eq(n,45)+eq(n,120)+eq(n,189)+eq(n,234)+eq(n,300)+eq(n,360)+eq(n,414)+eq(n,480)+eq(n,564)+eq(n,615)+eq(n,720)+eq(n,846)',scale=480:-1,tile=4x3:padding=6:margin=6:color=0x0d0d0c" -fps_mode passthrough -frames:v 1 -q:v 3 bocetos\contacto.jpg
 ```
+
+(`fps=1/2.47` también sirve, pero muestrea a ciegas y puede caer en el vuelo de salida de una escena.)
 
 ### 6. Cierre
 
@@ -168,8 +183,9 @@ ffmpeg -i bocetos\apolo13.mp4 -vf "fps=1/2.47,scale=360:-1,tile=6x2:padding=6:ma
 ## Canalización en un solo comando
 
 ```powershell
-.\scripts\pipeline.ps1 -Guion plantillas\guion-apolo13.json -Composicion BocetoApolo13
+.\scripts\pipeline.ps1 -Guion plantillas\guion-apolo13.json
 # opciones: -SkipTts  -SkipRender  -SoloStill 195  -Escala 0.5  -Out bocetos\x.mp4
+#           -Composicion BocetoApolo13V (variante vertical; por defecto lee "composicion" del guion)
 ```
 
 ## Mapa de archivos
@@ -195,8 +211,9 @@ carton-collage/
 │  ├─ src/lib/                  bezier, timing, random, paleta, fonts, ritmo
 │  ├─ src/components/           PapelRecortado, RecorteFoto, Cinta, Etiqueta, Sello,
 │  │                            LetrasRecorte, PalabraClave, Lineas, TrazoMano, FondoCarton, Grano
-│  ├─ src/escenas/              EscenaPortada, EscenaModulo, EscenaLuna, EscenaCierre, comun
-│  ├─ src/Documental.tsx        composición principal (cámara, voces, SFX, grano)
+│  ├─ src/escenas/              EscenaPortada, EscenaModulo, EscenaLuna, EscenaCierre, comun (vertical V)
+│  ├─ src/escenas/h/            EscenaPortadaH, EscenaModuloH, EscenaLunaH, EscenaCierreH, comunH (horizontal H, principal)
+│  ├─ src/Documental.tsx        composición principal (cámara, voces, SFX, grano; elige H o V)
 │  ├─ src/Root.tsx, index.ts    registro de composiciones
 │  ├─ src/data/apolo13.json     tiempos generados por build_timing.py
 │  └─ public/                   fonts, textures, sfx, assets, audio
@@ -212,4 +229,5 @@ carton-collage/
 - [ ] Sin color; fondos con textura de cartón visible; créditos de archivo en pantalla.
 - [ ] Voz Dani inteligible, sin alucinaciones de whisper, sin huecos raros; SFX a volumen bajo.
 - [ ] `sources.json` al día con `licencia` por asset; nada con copyright dudoso.
-- [ ] mp4 final < 50 MB para el repo, 1080×1920, 30 fps, H.264 yuv420p + AAC.
+- [ ] mp4 final < 50 MB para el repo, 1920×1080 horizontal (o 1080×1920 en la variante V), 30 fps, H.264 yuv420p/yuvj420p + AAC 48 kHz estéreo.
+- [ ] En horizontal: la tarjeta no toca el borde derecho ni con el zoom final (×1,07); la palabra clave no se sale de la tarjeta (pasar `maxHeroWidth` acorde al ancho interior).

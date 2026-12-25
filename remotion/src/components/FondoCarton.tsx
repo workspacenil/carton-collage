@@ -1,11 +1,13 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
 
 /**
  * Fondo: plancha de carton corrugado oscuro (textura procedural carton.png
  * oscurecida con brightness) + viñeta + degradados superior/inferior.
+ * Se adapta al tamaño del frame (horizontal 1920x1080 o vertical 1080x1920).
  */
 export const FondoCarton: React.FC = () => {
+  const {width, height} = useVideoConfig();
   return (
     <AbsoluteFill style={{backgroundColor: '#0c0c0b', overflow: 'hidden'}}>
       <Img
@@ -14,8 +16,8 @@ export const FondoCarton: React.FC = () => {
           position: 'absolute',
           left: -60,
           top: -60,
-          width: 1200,
-          height: 2040,
+          width: width + 120,
+          height: height + 120,
           objectFit: 'cover',
           filter: 'brightness(0.42) contrast(1.5) sepia(0.28) saturate(1.25)',
         }}

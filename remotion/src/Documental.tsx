@@ -15,16 +15,29 @@ import {EscenaLuna} from './escenas/EscenaLuna';
 import {EscenaModulo} from './escenas/EscenaModulo';
 import {EscenaPortada} from './escenas/EscenaPortada';
 import type {EscenaProps} from './escenas/comun';
+import {EscenaCierreH} from './escenas/h/EscenaCierreH';
+import {EscenaLunaH} from './escenas/h/EscenaLunaH';
+import {EscenaModuloH} from './escenas/h/EscenaModuloH';
+import {EscenaPortadaH} from './escenas/h/EscenaPortadaH';
 import {clamp01, suave} from './lib/bezier';
 import {cargarFuentes} from './lib/fonts';
 import {RITMO} from './lib/ritmo';
 import {tiempoPapel} from './lib/timing';
 
+/** Variantes verticales (1080x1920). */
 const VARIANTES: Record<Variante, React.ComponentType<EscenaProps>> = {
   portada: EscenaPortada,
   modulo: EscenaModulo,
   luna: EscenaLuna,
   cierre: EscenaCierre,
+};
+
+/** Variantes horizontales (1920x1080). Se eligen segun la orientacion del frame. */
+const VARIANTES_H: Record<Variante, React.ComponentType<EscenaProps>> = {
+  portada: EscenaPortadaH,
+  modulo: EscenaModuloH,
+  luna: EscenaLunaH,
+  cierre: EscenaCierreH,
 };
 
 type EventoSonido = {src: string; at: number; vol: number};
@@ -64,11 +77,14 @@ const Sonidos: React.FC<{escenas: Escena[]; fps: number}> = ({escenas, fps}) => 
  * Composicion principal: fondo de carton + escena activa + grano de film + voces + SFX.
  * - Los papeles usan tq (14 fps) dentro de cada escena.
  * - La camara (zoom lento + respiracion) y el grano usan tiempo fluido (30 fps).
+ * - Si el frame es apaisado (width > height) usa las escenas horizontales 1920x1080;
+ *   si es vertical, las de 1080x1920. El audio y los tiempos son los mismos.
  */
 export const Documental: React.FC<{timing: Timing}> = ({timing}) => {
   cargarFuentes();
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width, height} = useVideoConfig();
+  const esHorizontal = width > height;
   const tf = frame / fps;
   const tq = tiempoPapel(tf);
   const dur = timing.duracion;
@@ -86,7 +102,8 @@ export const Documental: React.FC<{timing: Timing}> = ({timing}) => {
     escenas.findIndex((_, k) => (k === escenas.length - 1 ? true : tf < escenas[k + 1].inicio)),
   );
   const activa = escenas[idxActiva];
-  const Comp = VARIANTES[activa.variante] ?? EscenaPortada;
+  const mapa = esHorizontal ? VARIANTES_H : VARIANTES;
+  const Comp = mapa[activa.variante] ?? (esHorizontal ? EscenaPortadaH : EscenaPortada);
 
   return (
     <AbsoluteFill style={{backgroundColor: '#0b0b0a', overflow: 'hidden'}}>
