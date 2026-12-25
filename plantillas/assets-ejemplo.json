@@ -1,0 +1,70 @@
+{
+  "_comentario": "Spec de ejemplo (tema Apolo 13). Copia este archivo a plantillas/assets-<tema>.json y ejecuta: python scripts/procesar_assets.py --spec plantillas/assets-<tema>.json",
+  "dir": "../remotion/public/assets/apollo13",
+  "jobs": [
+    {
+      "in": "raw/S69-62224.jpg",
+      "out": "crew.png",
+      "mode": "cutout",
+      "max": 1150,
+      "contrast": 1.12,
+      "gamma": 1.02
+    },
+    {
+      "in": "raw/AS13-59-8562.jpg",
+      "out": "modulo.png",
+      "mode": "luminance",
+      "max": 1000,
+      "lo": 16,
+      "hi": 62,
+      "contrast": 1.12
+    },
+    {
+      "in": "raw/GSFC_20171208_Archive_e000868.jpg",
+      "out": "luna.png",
+      "mode": "luminance",
+      "max": 900,
+      "lo": 8,
+      "hi": 36,
+      "contrast": 1.14,
+      "gamma": 0.96
+    },
+    {
+      "in": "raw/s70-35644.jpg",
+      "out": "amerizaje.png",
+      "mode": "halftone",
+      "max": 1120,
+      "cell": 5.6,
+      "dot": 0.66,
+      "contrast": 1.16
+    },
+    {
+      "in": "raw/S70-34627.jpg",
+      "out": "control.png",
+      "mode": "halftone",
+      "max": 900,
+      "cell": 5.0,
+      "dot": 0.64,
+      "contrast": 1.12
+    },
+    {
+      "in": "raw/S70-35610.jpg",
+      "out": "rescate.png",
+      "mode": "halftone",
+      "max": 900,
+      "cell": 5.0,
+      "dot": 0.64,
+      "contrast": 1.14
+    },
+    {
+      "in": "raw/S70-15501.jpg",
+      "out": "lovell.png",
+      "mode": "halftone",
+      "max": 900,
+      "cell": 5.0,
+      "dot": 0.64,
+      "contrast": 1.14,
+      "crop": [0.5, 0.5, 0.86, 0.9]
+    }
+  ]
+}

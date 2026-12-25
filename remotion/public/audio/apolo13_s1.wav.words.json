@@ -1,0 +1,104 @@
+{
+  "audio": "apolo13_s1.wav",
+  "idioma": "es",
+  "modelo": "small",
+  "duracion": 8.11,
+  "texto": "13 de abril de 1970, a bordo de la polo 13, algo explota 330 mil kilómetros de la tierra.",
+  "palabras": [
+    {
+      "w": "13",
+      "inicio": 0.0,
+      "fin": 0.42
+    },
+    {
+      "w": "de",
+      "inicio": 0.42,
+      "fin": 0.64
+    },
+    {
+      "w": "abril",
+      "inicio": 0.64,
+      "fin": 0.98
+    },
+    {
+      "w": "de",
+      "inicio": 0.98,
+      "fin": 1.1
+    },
+    {
+      "w": "1970,",
+      "inicio": 1.1,
+      "fin": 2.2
+    },
+    {
+      "w": "a",
+      "inicio": 2.98,
+      "fin": 3.18
+    },
+    {
+      "w": "bordo",
+      "inicio": 3.18,
+      "fin": 3.4
+    },
+    {
+      "w": "de",
+      "inicio": 3.4,
+      "fin": 3.56
+    },
+    {
+      "w": "la",
+      "inicio": 3.56,
+      "fin": 3.64
+    },
+    {
+      "w": "polo",
+      "inicio": 3.64,
+      "fin": 3.92
+    },
+    {
+      "w": "13,",
+      "inicio": 3.92,
+      "fin": 4.18
+    },
+    {
+      "w": "algo",
+      "inicio": 4.6,
+      "fin": 4.8
+    },
+    {
+      "w": "explota",
+      "inicio": 4.8,
+      "fin": 5.26
+    },
+    {
+      "w": "330",
+      "inicio": 5.26,
+      "fin": 5.62
+    },
+    {
+      "w": "mil",
+      "inicio": 5.62,
+      "fin": 6.5
+    },
+    {
+      "w": "kilómetros",
+      "inicio": 6.5,
+      "fin": 7.1
+    },
+    {
+      "w": "de",
+      "inicio": 7.1,
+      "fin": 7.28
+    },
+    {
+      "w": "la",
+      "inicio": 7.28,
+      "fin": 7.38
+    },
+    {
+      "w": "tierra.",
+      "inicio": 7.38,
+      "fin": 7.64
+    }
+  ]
+}

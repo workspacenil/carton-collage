@@ -1,0 +1,68 @@
+{
+  "_comentario": "Guion del boceto Apolo 13. Los tiempos (inicio, fin, vozInicio, palabraInicio, palabraFin, duracionVoz) los rellena scripts/build_timing.py. Para otro tema: copia este archivo, cambia textos/narracion/fotos y ajusta las fotos y etiquetas.",
+  "id": "apolo13",
+  "titulo": "Apolo 13: 4 días para volver a casa",
+  "fps": 30,
+  "ancho": 1080,
+  "alto": 1920,
+  "voz": "Dani",
+  "idioma": "es",
+  "pre_roll": 0.45,
+  "gap": 0.60,
+  "cola": 1.10,
+  "escenas": [
+    {
+      "id": "s1",
+      "variante": "portada",
+      "audio": "audio/apolo13_s1.wav",
+      "narracion": "Trece de abril de mil novecientos setenta. A bordo del Apolo trece, algo explota a trescientos treinta mil kilómetros de la Tierra.",
+      "palabra": "EXPLOTA",
+      "palabra_buscar": ["explota"],
+      "kicker": "13 · ABRIL · 1970",
+      "titulo": "APOLO 13",
+      "lineas": ["A bordo del Apolo 13,", "algo", "{EXPLOTA}", "a 330.000 km de la Tierra."],
+      "caption": "TRIPULACIÓN · LOVELL · SWIGERT · HAISE",
+      "foto": "assets/apollo13/crew.png"
+    },
+    {
+      "id": "s2",
+      "variante": "modulo",
+      "audio": "audio/apolo13_s2.wav",
+      "narracion": "No fue un meteorito. Fue un depósito de oxígeno. Y los otros dos se estaban vaciando.",
+      "palabra": "OXÍGENO",
+      "palabra_buscar": ["oxígeno"],
+      "kicker": "EL DIAGNÓSTICO",
+      "lineas": ["No fue un meteorito.", "Fue un depósito de", "{OXÍGENO}", "Los otros dos", "se estaban vaciando."],
+      "etiqueta": ["MÓDULO DE SERVICIO", "NASA · AS13-59-8562"],
+      "anotacion": "el daño",
+      "sello": "FALLO",
+      "foto": "assets/apollo13/modulo.png"
+    },
+    {
+      "id": "s3",
+      "variante": "luna",
+      "audio": "audio/apolo13_s3.wav",
+      "narracion": "Sin oxígeno no había vuelta. Así que rodearon la Luna y usaron su gravedad como honda para regresar.",
+      "palabra": "LUNA",
+      "palabra_buscar": ["luna"],
+      "kicker": "LA MANIOBRA",
+      "lineas": ["Sin oxígeno", "no hay vuelta.", "Rodean la", "{LUNA}", "y usan su gravedad", "como honda."],
+      "foto": "assets/apollo13/luna.png",
+      "foto_apoyo": "assets/apollo13/control.png"
+    },
+    {
+      "id": "s4",
+      "variante": "cierre",
+      "audio": "audio/apolo13_s4.wav",
+      "narracion": "Cuatro días después, tres paracaídas cayeron en el Pacífico. El Apolo trece había fallado. Pero volvió a casa.",
+      "palabra": "CASA",
+      "palabra_buscar": ["casa"],
+      "kicker": "17 · ABRIL · 1970",
+      "lineas": ["Tres paracaídas", "en el Pacífico.", "El Apolo 13 falló...", "pero volvió a {CASA}."],
+      "sello": "4 DÍAS",
+      "caption": "AMERIZAJE DEL APOLO 13 · NASA · S70-35644",
+      "foto": "assets/apollo13/amerizaje.png",
+      "seed": 7
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Dependencias y artefactos de Remotion
+remotion/node_modules/
+remotion/build/
+remotion/out/
+remotion/.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Render maestros pesados (los mp4 de bocetos/ si se commitean; out*/ no)
+bocetos/out*/
+*.part
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

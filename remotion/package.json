@@ -1,0 +1,24 @@
+{
+  "name": "carton-collage-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plantilla Remotion del estilo carton documental collage B/N recortado con tijeras (papeles a 14 fps, easing cubic-bezier(.82,0,.3,1), palabra clave subrayada y resaltada)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "versions": "remotion versions"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

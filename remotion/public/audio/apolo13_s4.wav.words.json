@@ -1,0 +1,99 @@
+{
+  "audio": "apolo13_s4.wav",
+  "idioma": "es",
+  "modelo": "small",
+  "duracion": 6.829,
+  "texto": "Cuatro días después, tres paracaídas cayeron en el Pacífico. El Apolo 13 había fallado, pero volvió a casa.",
+  "palabras": [
+    {
+      "w": "Cuatro",
+      "inicio": 0.0,
+      "fin": 0.58
+    },
+    {
+      "w": "días",
+      "inicio": 0.58,
+      "fin": 0.74
+    },
+    {
+      "w": "después,",
+      "inicio": 0.74,
+      "fin": 1.06
+    },
+    {
+      "w": "tres",
+      "inicio": 1.24,
+      "fin": 1.36
+    },
+    {
+      "w": "paracaídas",
+      "inicio": 1.36,
+      "fin": 2.02
+    },
+    {
+      "w": "cayeron",
+      "inicio": 2.02,
+      "fin": 2.52
+    },
+    {
+      "w": "en",
+      "inicio": 2.52,
+      "fin": 2.62
+    },
+    {
+      "w": "el",
+      "inicio": 2.62,
+      "fin": 2.72
+    },
+    {
+      "w": "Pacífico.",
+      "inicio": 2.72,
+      "fin": 3.4
+    },
+    {
+      "w": "El",
+      "inicio": 3.78,
+      "fin": 3.9
+    },
+    {
+      "w": "Apolo",
+      "inicio": 3.9,
+      "fin": 4.18
+    },
+    {
+      "w": "13",
+      "inicio": 4.18,
+      "fin": 4.44
+    },
+    {
+      "w": "había",
+      "inicio": 4.44,
+      "fin": 4.74
+    },
+    {
+      "w": "fallado,",
+      "inicio": 4.74,
+      "fin": 5.22
+    },
+    {
+      "w": "pero",
+      "inicio": 5.52,
+      "fin": 5.68
+    },
+    {
+      "w": "volvió",
+      "inicio": 5.68,
+      "fin": 6.02
+    },
+    {
+      "w": "a",
+      "inicio": 6.02,
+      "fin": 6.08
+    },
+    {
+      "w": "casa.",
+      "inicio": 6.08,
+      "fin": 6.32
+    }
+  ]
+}
