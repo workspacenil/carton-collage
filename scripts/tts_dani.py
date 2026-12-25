@@ -3,16 +3,16 @@
 
 Para cada escena del guion:
   1. Llama al CLI de VoiceStudio:  voicestudio speak --voice Dani --language es --text-file ...
-  2. Genera  remotion/public/audio/<archivo>.mp3
-  3. Alinea palabras (timestamps por palabra) con faster-whisper (modelo en cache local)
-     y guarda <archivo>.mp3.words.json junto al audio.
+  2. Genera el audio indicado en e["audio"] (p. ej. remotion/public/audio/apolo13_s1.wav)
+  3. Alinea palabras (timestamps por palabra) con faster-whisper (modelo en cache local;
+     el audio se decodifica con ffmpeg a float32 16 kHz) y guarda <archivo>.words.json junto al audio.
 
 Requiere: VoiceStudio instalado y la voz "Dani" creada (ver references/voz-dani.md),
 y faster-whisper en el Python que ejecuta este script (venv-motion de edit-labs-ai).
 
 Uso:
   python tts_dani.py --guion plantillas/guion-apolo13.json --remotion remotion
-  python tts_dani.py --texto "Hola..." --voz Dani --out remotion/public/audio/prueba.mp3
+  python tts_dani.py --texto "Hola..." --voz Dani --out remotion/public/audio/prueba.wav
   python tts_dani.py --guion ... --remotion ... --skip-tts      (solo alinear)
   python tts_dani.py --guion ... --remotion ... --skip-align    (solo voz)
 """
